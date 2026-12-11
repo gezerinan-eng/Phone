@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance Tech | Balans, Makina Revizyonu ve Yazılım Yenileme</title>
+<meta name="description" content="Balance Tech: statik ve dinamik balans, şaft ve rotor dengeleme, makina revizyonu, otomatik makina revizyonu ve yazılım yenileme hizmetleri.">
+<style>
+  :root{--bg:#0e1621;--bg2:#142132;--card:#1a2b40;--line:#26405c;--tx:#e8eef5;--mut:#9fb3c8;--ac:#ff8a1f;--ac2:#2bb3ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:rgba(14,22,33,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:.3px}
+  .logo b{color:var(--ac)}
+  nav a{margin-left:20px;color:var(--mut);font-size:.95rem}
+  nav a:hover{color:var(--tx)}
+  .hero{padding:70px 0 50px;background:radial-gradient(900px 400px at 80% 0%,#1d3a5a55,transparent),var(--bg)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .tag{display:inline-block;border:1px solid var(--line);color:var(--ac2);padding:4px 12px;border-radius:999px;font-size:.8rem;margin-bottom:16px}
+  h1{font-size:2.6rem;line-height:1.15;margin-bottom:16px}
+  h1 span{color:var(--ac)}
+  .lead{color:var(--mut);font-size:1.1rem;margin-bottom:26px}
+  .btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:700;margin-right:10px;margin-bottom:8px}
+  .btn.p{background:var(--ac);color:#111}
+  .btn.s{border:1px solid var(--line);color:var(--tx)}
+  .btn:hover{filter:brightness(1.1)}
+  .rotor{width:100%;max-width:420px;margin:auto;display:block}
+  .spin{transform-origin:200px 200px;animation:sp 9s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  section{padding:64px 0}
+  section.alt{background:var(--bg2)}
+  h2{font-size:1.9rem;margin-bottom:8px}
+  .sub{color:var(--mut);margin-bottom:34px;max-width:700px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card svg{width:54px;height:54px;margin-bottom:14px}
+  .card h3{margin-bottom:8px;font-size:1.15rem}
+  .card p{color:var(--mut);font-size:.95rem}
+  .card ul{margin:10px 0 0 18px;color:var(--mut);font-size:.92rem}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#111;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+  .step p{color:var(--mut);font-size:.93rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;text-align:center}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card)}
+  .stat b{display:block;font-size:1.5rem;color:var(--ac)}
+  .stat span{color:var(--mut);font-size:.9rem}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .info p{margin-bottom:10px;color:var(--mut)}
+  .info b{color:var(--tx)}
+  form{display:grid;gap:12px}
+  input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit}
+  textarea{min-height:110px;resize:vertical}
+  button{padding:12px;border:0;border-radius:8px;background:var(--ac);font-weight:800;font-size:1rem;cursor:pointer}
+  footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:.9rem;text-align:center}
+  @media(max-width:800px){.hero .wrap,.contact{grid-template-columns:1fr}h1{font-size:2rem}nav{display:none}}
+  @media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#ff8a1f" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#2bb3ff"/><path d="M20 3v8M20 29v8M3 20h8M29 20h8" stroke="#ff8a1f" stroke-width="3"/></svg>
+      <span>Balance<b>Tech</b></span>
+    </a>
+    <nav>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#surec">Süreç</a>
+      <a href="#neden">Neden Biz</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Endüstriyel Balans &amp; Revizyon</span>
+      <h1>Makinen <span>titreşimsiz</span>, <span>verimli</span> ve uzun ömürlü çalışsın.</h1>
+      <p class="lead">Balance Tech; statik ve dinamik balans, şaft ve rotor dengeleme, makina revizyonu, otomatik makina revizyonu ve yazılım yenileme hizmetlerini tek çatı altında sunar.</p>
+      <a class="btn p" href="#iletisim">Teklif Al</a>
+      <a class="btn s" href="#hizmetler">Hizmetlerimiz</a>
+    </div>
+    <div>
+      <svg class="rotor" viewBox="0 0 400 400" role="img" aria-label="Dengelenen rotor çizimi">
+        <circle cx="200" cy="200" r="180" fill="#142132" stroke="#26405c" stroke-width="2"/>
+        <g class="spin">
+          <circle cx="200" cy="200" r="150" fill="none" stroke="#2bb3ff" stroke-width="6"/>
+          <circle cx="200" cy="200" r="120" fill="none" stroke="#26405c" stroke-width="2" stroke-dasharray="6 8"/>
+          <g stroke="#ff8a1f" stroke-width="14" stroke-linecap="round">
+            <line x1="200" y1="200" x2="200" y2="62"/>
+            <line x1="200" y1="200" x2="338" y2="200"/>
+            <line x1="200" y1="200" x2="200" y2="338"/>
+            <line x1="200" y1="200" x2="62" y2="200"/>
+          </g>
+          <circle cx="200" cy="52" r="12" fill="#ff8a1f"/>
+          <circle cx="200" cy="200" r="34" fill="#1a2b40" stroke="#ff8a1f" stroke-width="5"/>
+          <circle cx="200" cy="200" r="10" fill="#2bb3ff"/>
+        </g>
+        <text x="200" y="392" text-anchor="middle" fill="#9fb3c8" font-size="14" font-family="sans-serif">Dengeli rotor = düşük titreşim</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="hizmetler">
+  <div class="wrap">
+    <h2>Hizmetlerimiz</h2>
+    <p class="sub">Atölyede ve sahada, küçük rotordan büyük endüstriyel makinaya kadar çözüm üretiyoruz.</p>
+    <div class="grid">
+
+      <div class="card">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#2bb3ff" stroke-width="3"/><circle cx="27" cy="27" r="4" fill="#ff8a1f"/><line x1="27" y1="27" x2="27" y2="9" stroke="#ff8a1f" stroke-width="3"/></svg>
+        <h3>Statik Balans</h3>
+        <p>Dar ve disk biçimli parçalarda (fan, kasnak, volan, taşlama taşı) tek düzlemli dengesizlik giderme.</p>
+        <ul><li>Tek düzlemde düzeltme</li><li>Kütle ekleme / çıkarma</li><li>Balans öncesi ve sonrası ölçüm raporu</li></ul>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="5" y="20" width="44" height="14" rx="3" fill="none" stroke="#2bb3ff" stroke-width="3"/><line x1="14" y1="14" x2="14" y2="40" stroke="#ff8a1f" stroke-width="3"/><line x1="40" y1="14" x2="40" y2="40" stroke="#ff8a1f" stroke-width="3"/></svg>
+        <h3>Dinamik Balans</h3>
+        <p>Uzun ve çok düzlemli rotorlarda iki düzlemli, yüksek hassasiyetli dengeleme. Elektronik cihazlarla ölçülür.</p>
+        <ul><li>Elektrik motoru armatürleri</li><li>Pompa, kompresör, türbin rotorları</li><li>Yerinde (sahada) balans seçeneği</li></ul>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="3" y="23" width="48" height="8" fill="none" stroke="#2bb3ff" stroke-width="3"/><rect x="10" y="17" width="6" height="20" fill="#ff8a1f"/><rect x="38" y="17" width="6" height="20" fill="#ff8a1f"/></svg>
+        <h3>Şaft ve Rotor Dengeleme</h3>
+        <p>Kardan mili, transmisyon şaftı, fan ve pervane şaftı gibi dönen elemanlarda düzeltme, doğrultma ve dengeleme.</p>
+        <ul><li>Kardan / transmisyon şaftları</li><li>Şaft eğrilik kontrolü ve doğrultma</li><li>Her tür dönen eleman</li></ul>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="9" fill="none" stroke="#ff8a1f" stroke-width="3"/><path d="M27 4v8M27 42v8M4 27h8M42 27h8M11 11l6 6M37 37l6 6M43 11l-6 6M17 37l-6 6" stroke="#2bb3ff" stroke-width="4" stroke-linecap="round"/></svg>
+        <h3>Makina Revizyonu</h3>
+        <p>Yıpranmış makinayı sökme, ölçme, parça değişimi, onarım, montaj ve test aşamalarıyla yeniden verimli hale getiriyoruz.</p>
+        <ul><li>Mekanik bakım ve onarım</li><li>Rulman, conta, yatak değişimi</li><li>Montaj sonrası performans testi</li></ul>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="6" y="8" width="42" height="30" rx="4" fill="none" stroke="#2bb3ff" stroke-width="3"/><path d="M14 18l6 5-6 5M24 29h12" stroke="#ff8a1f" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="18" y1="46" x2="36" y2="46" stroke="#2bb3ff" stroke-width="3"/></svg>
+        <h3>Otomatik Makina Revizyonu</h3>
+        <p>CNC, paketleme, üretim hattı ve otomasyon makinalarında mekanik, elektrik ve kontrol sistemi revizyonu.</p>
+        <ul><li>Servo ve sürücü kontrolü</li><li>Sensör, kablolaj ve pano yenileme</li><li>Hat verimlilik iyileştirmesi</li></ul>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M18 14L6 27l12 13M36 14l12 13-12 13M31 10L23 44" stroke="#ff8a1f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Yazılım Yenileme</h3>
+        <p>Eski makinaların kontrol yazılımı ve PLC / HMI programlarının güncellenmesi, yeni ihtiyaçlara uyarlanması.</p>
+        <ul><li>PLC / HMI program güncelleme</li><li>Eski kontrolcüden yenisine geçiş</li><li>Parametre ve ayar optimizasyonu</li></ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="surec" class="alt">
+  <div class="wrap">
+    <h2>Nasıl Çalışırız?</h2>
+    <p class="sub">Şeffaf ve ölçülebilir bir süreç izleriz.</p>
+    <div class="steps">
+      <div class="step"><h3>Keşif</h3><p>Makinayı ve sorunu dinler, gerekirse yerinde inceleriz.</p></div>
+      <div class="step"><h3>Ölçüm &amp; Teşhis</h3><p>Titreşim ve dengesizlik ölçümü yapar, arızanın kaynağını belirleriz.</p></div>
+      <div class="step"><h3>Teklif</h3><p>Yapılacak işi, süreyi ve maliyeti açıkça yazılı sunarız.</p></div>
+      <div class="step"><h3>Uygulama</h3><p>Balans, revizyon veya yazılım güncellemesini gerçekleştiririz.</p></div>
+      <div class="step"><h3>Test &amp; Teslim</h3><p>Sonuç ölçümünü raporlar, makinayı çalışır halde teslim ederiz.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="neden">
+  <div class="wrap">
+    <h2>Neden Balance Tech?</h2>
+    <p class="sub">Dengesizlik; titreşim, gürültü, rulman ve yatak aşınması ile enerji kaybı demektir. Doğru balans bunların hepsini azaltır.</p>
+    <div class="stats">
+      <div class="stat"><b>Daha az titreşim</b><span>Rulman ve yatak ömrü uzar</span></div>
+      <div class="stat"><b>Daha az duruş</b><span>Plansız arıza riski düşer</span></div>
+      <div class="stat"><b>Daha düşük maliyet</b><span>Yeni makina yerine revizyon</span></div>
+      <div class="stat"><b>Yazılı rapor</b><span>Öncesi / sonrası ölçüm</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim" class="alt">
+  <div class="wrap">
+    <h2>İletişim</h2>
+    <p class="sub">Makinanızı veya sorununuzu yazın, size dönelim.</p>
+    <div class="contact">
+      <div class="info">
+        <p><b>Firma:</b> Balance Tech</p>
+        <p><b>Telefon:</b> 0 (___) ___ __ __</p>
+        <p><b>E-posta:</b> info@ornek.com</p>
+        <p><b>Adres:</b> Mahalle, Sanayi Sitesi, Şehir</p>
+        <p><b>Çalışma saatleri:</b> Hafta içi 08:30 - 18:00</p>
+      </div>
+      <form onsubmit="event.preventDefault();var f=this;location.href='mailto:info@ornek.com?subject='+encodeURIComponent('Balance Tech Teklif: '+f.hizmet.value)+'&body='+encodeURIComponent('Ad: '+f.ad.value+'\nTelefon: '+f.tel.value+'\n\n'+f.mesaj.value);">
+        <input name="ad" placeholder="Ad Soyad" required>
+        <input name="tel" placeholder="Telefon" required>
+        <select name="hizmet">
+          <option>Statik Balans</option><option>Dinamik Balans</option><option>Şaft / Rotor Dengeleme</option>
+          <option>Makina Revizyonu</option><option>Otomatik Makina Revizyonu</option><option>Yazılım Yenileme</option>
+        </select>
+        <textarea name="mesaj" placeholder="Makina ve sorun hakkında kısa bilgi" required></textarea>
+        <button type="submit">Teklif İste</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Balance Tech. Tüm hakları saklıdır.</div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
